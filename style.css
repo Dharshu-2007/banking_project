@@ -1,0 +1,161 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf0ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 400px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #263b80;
+    margin-bottom: 10px;
+}
+
+h2 {
+    text-align: center;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 8px;
+    background: #263b80;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16275c;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+.top-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.top-nav a {
+    text-decoration: none;
+    color: #263b80;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.top-nav a:hover {
+    color: #16275c;
+}
+
+.balance {
+    background: #f1f4ff;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.balance h3 {
+    margin-bottom: 10px;
+}
+
+.balance p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #263b80;
+}
+
+.menu {
+    display: grid;
+    gap: 12px;
+}
+#dashboard {
+    margin-top: 25px;
+}
+
+#dashboard h2 {
+    text-align: center;
+}
+
+#balance {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#dashboard button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#transferSection {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f5f5f5;
+}
+
+#transferSection input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+#transferSection button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#transferMessage {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+}

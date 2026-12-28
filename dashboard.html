@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking & Fintech - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container dashboard">
+
+        <!-- TOP NAVIGATION -->
+        <nav class="top-nav">
+            <a href="#" onclick="showHome()">Home</a>
+            <a href="#" onclick="showHelp()">Help</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+
+        <!-- HOME -->
+        <div id="homeSection">
+
+            <h1>Banking & Fintech</h1>
+            <h2>Dashboard</h2>
+
+            <!-- BALANCE -->
+            <div class="balance">
+                <h3>Account Balance</h3>
+                <p id="balance">₹50,000</p>
+            </div>
+
+            <!-- CREDIT / DEBIT -->
+            <div class="menu">
+
+                <button onclick="sendMoney()">
+                    SEND MONEY
+                </button>
+
+                <button onclick="receiveMoney()">
+                    RECEIVE MONEY
+                </button>
+
+                <button onclick="transactionHistory()">
+                    TRANSACTION HISTORY
+                </button>
+
+                <button onclick="recentTransactions()">
+                    RECENT TRANSACTIONS
+                </button>
+
+            </div>
+
+            <p id="dashboardMessage"></p>
+
+        </div>
+
+        <!-- HELP -->
+        <div id="helpSection" style="display:none;">
+
+            <h2>Help</h2>
+
+            <p>
+                For money transfer, click Send Money.
+            </p>
+
+            <p>
+                For receiving money, click Receive Money.
+            </p>
+
+            <p>
+                Check your balance on the Dashboard.
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // Get saved balance
+        let balance = Number(localStorage.getItem("balance"));
+
+        // If balance doesn't exist
+        if (!balance) {
+            balance = 50000;
+            localStorage.setItem("balance", balance);
+        }
+
+        // Display balance
+        document.getElementById("balance").innerHTML =
+            "₹" + balance.toLocaleString("en-IN");
+
+
+        // HOME
+        function showHome() {
+
+            document.getElementById("homeSection").style.display = "block";
+            document.getElementById("helpSection").style.display = "none";
+
+            document.getElementById("balance").innerHTML =
+                "₹" + balance.toLocaleString("en-IN");
+        }
+
+
+        // HELP
+        function showHelp() {
+
+            document.getElementById("homeSection").style.display = "none";
+            document.getElementById("helpSection").style.display = "block";
+        }
+
+
+        // LOGOUT
+        function logout() {
+
+            window.location.href = "index.html";
+        }
+
+
+        // SEND MONEY
+        function sendMoney() {
+
+            window.location.href = "transfer.html";
+        }
+
+
+        // RECEIVE MONEY
+        function receiveMoney() {
+
+            let amount = prompt("Enter amount to credit:");
+
+            if (amount === null || amount === "") {
+                return;
+            }
+
+            amount = Number(amount);
+
+            if (amount <= 0 || isNaN(amount)) {
+                alert("Please enter a valid amount.");
+                return;
+            }
+
+            balance = balance + amount;
+
+            localStorage.setItem("balance", balance);
+
+            document.getElementById("balance").innerHTML =
+                "₹" + balance.toLocaleString("en-IN");
+
+            document.getElementById("dashboardMessage").innerHTML =
+                "₹" + amount.toLocaleString("en-IN") +
+                " credited successfully!";
+        }
+
+
+        // TRANSACTION HISTORY
+        function transactionHistory() {
+
+            document.getElementById("dashboardMessage").innerHTML =
+                "Transaction History selected.";
+        }
+
+
+        // RECENT TRANSACTIONS
+        function recentTransactions() {
+
+            document.getElementById("dashboardMessage").innerHTML =
+                "Recent Transactions selected.";
+        }
+
+    </script>
+
+</body>
+</html>

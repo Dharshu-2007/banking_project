@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Banking & Fintech - Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Banking & Fintech</h1>
+        <h2>Login Page</h2>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+
+            <label>User ID</label>
+            <input type="text" id="loginUserId" placeholder="Enter User ID">
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter Password">
+
+            <button type="submit">LOGIN</button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+
+        <!-- Dashboard -->
+        <div id="dashboard" style="display: none;">
+
+            <h2>Dashboard</h2>
+
+            <p>
+                Account Balance:
+                ₹<span id="balance">0</span>
+            </p>
+
+            <!-- Money Transfer Open Button -->
+            <button type="button" onclick="showTransfer()">
+                Money Transfer
+            </button>
+
+
+            <!-- Money Transfer Section -->
+            <div id="transferSection" style="display: none;">
+
+                <h2>Money Transfer</h2>
+
+                <input
+                    type="text"
+                    id="toAccount"
+                    placeholder="To Account Number"
+                >
+
+                <input
+                    type="text"
+                    id="ifsc"
+                    placeholder="IFSC Code"
+                >
+
+                <input
+                    type="text"
+                    id="beneficiary"
+                    placeholder="Beneficiary Name"
+                >
+
+                <input
+                    type="number"
+                    id="transferAmount"
+                    placeholder="Enter Amount"
+                >
+
+                <!-- Transfer Button -->
+                <button type="button"
+                    onclick="showtransferMoney()">money
+                    Transfer</button>
+                <button type="button"
+                 onclick="showTransfer()"></button>"
+                <p id="transferMessage"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
