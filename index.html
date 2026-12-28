@@ -1,101 +1,951 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Banking & Fintech - Login</title>
+    <title>FinBank - Banking & Fintech</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
+    <!-- ================= LOGIN ================= -->
 
-    <div class="container">
+<div id="loginPage" class="auth-page">
 
-        <h1>Banking & Fintech</h1>
-        <h2>Login Page</h2>
+    <div class="auth-box">
 
-        <!-- Login Form -->
+        <div class="bank-logo">🏦</div>
+
+        <h1>FinBank</h1>
+        <p>Smart Banking & Fintech</p>
+
         <form id="loginForm">
 
-            <label>User ID</label>
-            <input type="text" id="loginUserId" placeholder="Enter User ID">
+            <input
+                type="text"
+                id="loginUser"
+                placeholder="User ID"
+                required
+            >
 
-            <label>Password</label>
-            <input type="password" id="loginPassword" placeholder="Enter Password">
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
+                required
+            >
 
-            <button type="submit">LOGIN</button>
+            <button type="submit">Login</button>
 
         </form>
 
-        <p id="loginMessage"></p>
+        <p class="demo">
+            Demo Login: <b>admin</b> / <b>1234</b>
+        </p>
+    </div>
 
+</div>
+<!-- ================= MAIN APP ================= -->
 
-        <!-- Dashboard -->
-        <div id="dashboard" style="display: none;">
+<div id="app" class="app hidden">
 
-            <h2>Dashboard</h2>
+    <!-- SIDEBAR -->
 
-            <p>
-                Account Balance:
-                ₹<span id="balance">0</span>
-            </p>
+    <aside class="sidebar">
 
-            <!-- Money Transfer Open Button -->
-            <button type="button" onclick="showTransfer()">
-                Money Transfer
+        <div class="brand">
+            🏦 <span>SBIBank</span>
+        </div>
+
+        <div class="user-mini">
+            <div class="avatar">SS</div>
+            <div>
+                <b id="sideUser">SangeethaSingaravelu</b>
+                <small>Premium User</small>
+            </div>
+        </div>
+
+        <nav>
+
+            <button class="nav-btn active" data-page="dashboard">
+                🏠 Dashboard
             </button>
 
+            <button class="nav-btn" data-page="transfer">
+                💸 Money Transfer
+            </button>
 
-            <!-- Money Transfer Section -->
-            <div id="transferSection" style="display: none;">
+            <button class="nav-btn" data-page="upi">
+                📱 UPI / QR Pay
+            </button>
 
-                <h2>Money Transfer</h2>
+            <button class="nav-btn" data-page="transactions">
+                🧾 Transactions
+            </button>
 
-                <input
-                    type="text"
-                    id="toAccount"
-                    placeholder="To Account Number"
-                >
+            <button class="nav-btn" data-page="cards">
+                💳 Cards
+            </button>
 
-                <input
-                    type="text"
-                    id="ifsc"
-                    placeholder="IFSC Code"
-                >
+            <button class="nav-btn" data-page="loan">
+                🏦 Loans
+            </button>
 
-                <input
-                    type="text"
-                    id="beneficiary"
-                    placeholder="Beneficiary Name"
-                >
+            <button class="nav-btn" data-page="credit">
+                📊 Credit Score
+            </button>
 
-                <input
-                    type="number"
-                    id="transferAmount"
-                    placeholder="Enter Amount"
-                >
+            <button class="nav-btn" data-page="bills">
+                🧾 Bills & Recharge
+            </button>
 
-                <!-- Transfer Button -->
-                <button type="button"
-                    onclick="showtransferMoney()">money
-                    Transfer</button>
-                <button type="button"
-                 onclick="showTransfer()"></button>"
-                <p id="transferMessage"></p>
+            <button class="nav-btn" data-page="savings">
+                🎯 Savings Goal
+            </button>
+
+            <button class="nav-btn" data-page="profile">
+                👤 Profile
+            </button>
+
+            <button class="nav-btn" data-page="security">
+                🔐 Security
+            </button>
+
+            <button class="nav-btn" data-page="help">
+                ❓ Help & Support
+            </button>
+
+        </nav>
+
+        <button id="logoutBtn" class="logout">
+            🚪 Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <span id="dateText"></span>
+            </div>
+
+            <div class="top-actions">
+
+                <button class="icon-btn" id="notificationBtn">
+                    🔔
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="top-profile">
+                    <div class="avatar small">SS</div>
+                    <span id="topUser">SangeethaSingaravelu</span>
+                </div>
 
             </div>
 
-        </div>
-
-    </div>
+        </header>
 
 
-    <!-- JavaScript -->
-    <script src="script.js"></script>
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="page active-page">
+
+            <div class="welcome">
+                <div>
+                    <p>Welcome back 👋</p>
+                    <h1 id="welcomeName">SangeethaSingaravelu</h1>
+                    <span>Here's your financial overview.</span>
+                </div>
+
+                <button class="primary" onclick="showPage('transfer')">
+                    + Send Money
+                </button>
+            </div>
+
+
+            <div class="cards-grid">
+
+                <div class="stat-card balance-card">
+
+                    <div class="stat-top">
+                        <span>Available Balance</span>
+                        <span>💰</span>
+                    </div>
+
+                    <h2 id="balance">₹50,000</h2>
+
+                    <p>Account **** 1245</p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Income</span>
+                        <span>📈</span>
+                    </div>
+
+                    <h2 id="income">₹20000</h2>
+
+                    <small>This month</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Expenses</span>
+                        <span>📉</span>
+                    </div>
+
+                    <h2 id="expense">₹0</h2>
+
+                    <small>This month</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Credit Score</span>
+                        <span>⭐</span>
+                    </div>
+
+                    <h2 id="dashboardCredit">850</h2>
+
+                    <small>Good Score</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+
+                    <div class="panel-title">
+                        <h3>SpendingOverview</h3>
+                        <span>Monthly</span>
+                    </div>
+
+                    <canvas id="Expenseschart"></canvas>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-title">
+                        <h3>Quick Actions</h3>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button onclick="showPage('transfer')">
+                            💸<span>Transfer</span>
+                        </button>
+
+                        <button onclick="showPage('upi')">
+                            📱<span>UPI Pay</span>
+                        </button>
+
+                        <button onclick="addMoney()">
+                            💰<span>Add Money</span>
+                        </button>
+
+                        <button onclick="showPage('loan')">
+                            🏦<span>Loan</span>
+                        </button>
+
+                        <button onclick="showPage('bills')">
+                            🧾<span>Pay Bills</span>
+                        </button>
+
+                        <button onclick="showPage('transactions')">
+                            📄<span>Statement</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>Recent Transactions</h3>
+
+                    <button onclick="showPage('transactions')">
+                        View All →
+                    </button>
+                </div>
+
+                <div id="recentTransactions"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TRANSFER ================= -->
+
+        <section id="transfer" class="page">
+
+            <div class="section-heading">
+                <h1>Money Transfer</h1>
+                <p>Transfer money securely to another bank account.</p>
+            </div>
+
+            <div class="form-panel">
+
+                <label>Beneficiary Name</label>
+                <input id="beneficiary" placeholder="Enter name">
+
+                <label>Account Number</label>
+                <input id="accountNumber" placeholder="Enter account number">
+
+                <label>IFSC Code</label>
+                <input id="ifsc" placeholder="Example: SBIN0001234">
+
+                <label>Transfer Method</label>
+
+                <select id="transferMethod">
+                    <option>NEFT</option>
+                    <option>IMPS</option>
+                    <option>RTGS</option>
+                </select>
+
+                <label>Amount</label>
+                <input id="transferAmount" type="number" placeholder="₹ Enter amount">
+
+                <button class="primary full" onclick="transferMoney()">
+                    Confirm Transfer
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= UPI ================= -->
+
+        <section id="upi" class="page">
+
+            <div class="section-heading">
+                <h1>UPI & QR Payments</h1>
+                <p>Fast and secure digital payments.</p>
+            </div>
+
+            <div class="upi-layout">
+
+                <div class="qr-card">
+
+                    <div class="fake-qr">
+                        <span>▦</span>
+                    </div>
+
+                    <h3>FinBank QR</h3>
+
+                    <p>Scan to make payment</p>
+
+                </div>
+
+
+                <div class="form-panel">
+
+                    <label>UPI ID</label>
+
+                    <input
+                        id="upiId"
+                        placeholder="example@upi"
+                    >
+
+                    <label>Amount</label>
+
+                    <input
+                        id="upiAmount"
+                        type="number"
+                        placeholder="₹ Amount"
+                    >
+
+                    <button class="primary full" onclick="upiPayment()">
+                        Pay Now
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TRANSACTIONS ================= -->
+
+        <section id="transactions" class="page">
+
+            <div class="section-heading">
+
+                <h1>Transaction History</h1>
+
+                <button class="secondary" onclick="downloadStatement()">
+                    📥 Download Statement
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <div id="allTransactions"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CARDS ================= -->
+
+        <section id="cards" class="page">
+
+            <div class="section-heading">
+
+                <h1>My Cards</h1>
+
+                <p>Manage your FinBank cards.</p>
+
+            </div>
+
+
+            <div class="bank-card">
+
+                <div class="card-top">
+                    <span>FINBANK</span>
+                    <span>VISA</span>
+                </div>
+
+                <div class="chip">▰</div>
+
+                <div class="card-number">
+                    2425 **** ****2524
+                </div>
+
+                <div class="card-bottom">
+                    <span>SangeethaSingaravelu</span>
+                    <span>12/30</span>
+                </div>
+
+            </div>
+
+
+            <div class="card-settings">
+
+                <div>
+                    <h3>Debit Card</h3>
+                    <p>Active • Contactless enabled</p>
+                </div>
+
+                <button
+                    class="secondary"
+                    onclick="toggleCard()"
+                    id="cardToggle"
+                >
+                    Activated
+                </button>
+
+            </div>
+
+
+            <div class="cards-grid">
+
+                <div class="stat-card">
+
+                    <span>Daily Limit</span>
+
+                    <h2>₹75,000</h2>
+
+                    <input
+                        type="range"
+                        min="10000"
+                        max="120000"
+                        value="75000"
+                    >
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>Card Status</span>
+
+                    <h2 id="cardStatus">online</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= LOAN ================= -->
+
+        <section id="loan" class="page">
+
+            <div class="section-heading">
+
+                <h1>Loans</h1>
+
+                <p>Check eligibility and calculate EMI.</p>
+
+            </div>
+
+
+            <div class="cards-grid">
+
+                <div class="stat-card">
+
+                    <span>Your Credit Score</span>
+
+                    <h2 id="loanCredit">850</h2>
+
+                    <p>Good</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>Eligible Loan</span>
+
+                    <h2>₹9,00,000</h2>
+
+                    <p>Based on your profile</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="loan-grid">
+
+                <div class="form-panel">
+
+                    <h2>Loan Eligibility</h2>
+
+                    <label>Monthly Income</label>
+
+                    <input
+                        type="number"
+                        id="monthlyIncome"
+                        placeholder="₹ Income"
+                    >
+
+                    <label>Requested Loan Amount</label>
+
+                    <input
+                        type="number"
+                        id="requestedLoan"
+                        placeholder="₹ Loan amount"
+                    >
+
+                    <button class="primary full" onclick="checkLoan()">
+                        Check Eligibility
+                    </button>
+
+                    <div id="loanResult"></div>
+
+                </div>
+
+
+                <div class="form-panel">
+
+                    <h2>EMI Calculator</h2>
+
+                    <label>Loan Amount</label>
+
+                    <input
+                        type="number"
+                        id="emiPrincipal"
+                        placeholder="₹ Amount"
+                    >
+
+                    <label>Interest Rate (%)</label>
+
+                    <input
+                        type="number"
+                        id="emiRate"
+                        value="8.5"
+                    >
+
+                    <label>Tenure (Years)</label>
+
+                    <input
+                        type="number"
+                        id="emiYears"
+                        value="5"
+                    >
+
+                    <button class="primary full" onclick="calculateEMI()">
+                        Calculate EMI
+                    </button>
+
+                    <div id="emiResult"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CREDIT ================= -->
+
+        <section id="credit" class="page">
+
+            <div class="section-heading">
+
+                <h1>Credit Score</h1>
+
+                <p>Understand your financial health.</p>
+
+            </div>
+
+
+            <div class="credit-box">
+
+                <div class="score-circle">
+
+                    <span id="creditScore">750</span>
+
+                </div>
+
+                <h2>Good Credit Score</h2>
+
+                <p>Your credit profile is healthy.</p>
+
+            </div>
+
+
+            <div class="cards-grid">
+
+                <div class="stat-card">
+                    <span>Payment History</span>
+                    <h2>95%</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Credit Utilization</span>
+                    <h2>45%</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Account Age</span>
+                    <h2>7 Years</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Active Loans</span>
+                    <h2>1</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BILLS ================= -->
+
+        <section id="bills" class="page">
+
+            <div class="section-heading">
+
+                <h1>Bills & Recharge</h1>
+
+                <p>Pay your bills from one place.</p>
+
+            </div>
+
+
+            <div class="bill-grid">
+
+                <button onclick="billPay('Electricity')">
+                    ⚡
+                    <b>Electricity</b>
+                </button>
+
+                <button onclick="billPay('Mobile Recharge')">
+                    📱
+                    <b>Mobile Recharge</b>
+                </button>
+
+                <button onclick="billPay('Internet')">
+                    🌐
+                    <b>Internet</b>
+                </button>
+
+                <button onclick="billPay('Water')">
+                    💧
+                    <b>Water Bill</b>
+                </button>
+
+                <button onclick="billPay('DTH')">
+                    📺
+                    <b>DTH</b>
+                </button>
+
+                <button onclick="billPay('Gas')">
+                    🔥
+                    <b>Gas</b>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SAVINGS ================= -->
+
+        <section id="savings" class="page">
+
+            <div class="section-heading">
+
+                <h1>Savings Goal</h1>
+
+                <p>Plan your savings and achieve your goals.</p>
+
+            </div>
+
+
+            <div class="form-panel">
+
+                <label>Goal Name</label>
+
+                <input
+                    id="goalName"
+                    placeholder="Example: New Laptop"
+                >
+
+                <label>Target Amount</label>
+
+                <input
+                    type="number"
+                    id="goalAmount"
+                    placeholder="₹ Target"
+                >
+
+                <label>Already Saved</label>
+
+                <input
+                    type="number"
+                    id="savedAmount"
+                    placeholder="₹ Saved"
+                >
+
+                <button class="primary full" onclick="createGoal()">
+                    Create Goal
+                </button>
+
+                <div id="goalResult"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROFILE ================= -->
+
+        <section id="profile" class="page">
+
+            <div class="section-heading">
+
+                <h1>My Profile</h1>
+
+                <p>Manage your personal and bank details.</p>
+
+            </div>
+
+
+            <div class="profile-panel">
+
+                <div class="profile-avatar">
+                    SS
+                </div>
+
+                <h2>SangeethaSingaravelu</h2>
+
+                <p>FinBank Premium Customer</p>
+
+                <hr>
+
+                <div class="profile-row">
+                    <span>User ID</span>
+                    <b id="profileUser">Author</b>
+                </div>
+
+                <div class="profile-row">
+                    <span>Account Number</span>
+                    <b>XXXX XXXX 2425</b>
+                </div>
+
+                <div class="profile-row">
+                    <span>IFSC Code</span>
+                    <b>FINB002425</b>
+                </div>
+
+                <div class="profile-row">
+                    <span>Account Type</span>
+                    <b>Savings Account</b>
+                </div>
+
+                <div class="profile-row">
+                    <span>Branch</span>
+                    <b>Main Branch</b>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SECURITY ================= -->
+
+        <section id="security" class="page">
+
+            <div class="section-heading">
+
+                <h1>Security Settings</h1>
+
+                <p>Protect your banking account.</p>
+
+            </div>
+
+
+            <div class="security-list">
+
+                <div>
+                    🔐
+                    <div>
+                        <h3>Transaction PIN</h3>
+                        <p>Change your transaction PIN</p>
+                    </div>
+
+                    <button onclick="alert('PIN change screen opened')">
+                        Manage
+                    </button>
+                </div>
+
+
+                <div>
+                    📱
+                    <div>
+                        <h3>Two-Factor Authentication</h3>
+                        <p>Extra security for your account</p>
+                    </div>
+
+                    <button onclick="toggleSecurity(this)">
+                        Enable
+                    </button>
+                </div>
+
+
+                <div>
+                    👁️
+                    <div>
+                        <h3>Login Activity</h3>
+                        <p>Last login: Today</p>
+                    </div>
+
+                    <button onclick="alert('No suspicious activity found')">
+                        View
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HELP ================= -->
+
+        <section id="help" class="page">
+
+            <div class="section-heading">
+
+                <h1>Help & Support</h1>
+
+                <p>How can we help you?</p>
+
+            </div>
+
+
+            <div class="help-grid">
+
+                <div>
+                    ❓
+                    <h3>FAQs</h3>
+                    <p>Find answers to common questions.</p>
+                </div>
+
+                <div>
+                    💬
+                    <h3>Chat Support</h3>
+                    <p>Talk to FinBank support.</p>
+                </div>
+
+                <div>
+                    📞
+                    <h3>Customer Care</h3>
+                    <p>1800-FINBANK</p>
+                </div>
+
+                <div>
+                    🚨
+                    <h3>Report Issue</h3>
+                    <p>Report a transaction problem.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- NOTIFICATION POPUP -->
+
+<div id="notificationPanel" class="notification-panel">
+
+    <h3>🔔 Notifications</h3>
+
+    <p>✅ Your account is active.</p>
+
+    <p>💳 Card payment reminder available.</p>
+
+    <p>⭐ Credit score updated.</p>
+
+    <p>🏦 Loan eligibility available.</p>
+
+</div>
+
+
+<script src="script.js"></script>
 
 </body>
-
 </html>
